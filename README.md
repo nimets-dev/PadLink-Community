@@ -34,7 +34,7 @@ racing cockpit with a steering wheel, pedals, and a shifter.
   <a href="https://play.google.com/store/apps/details?id=com.nimets.padlink.remote"><img alt="PadLink Remote on Google Play" src="https://img.shields.io/badge/PadLink%20Remote-Google%20Play-414141?style=for-the-badge&logo=googleplay&logoColor=white"></a>
 </p>
 
-- 🖥️ **macOS** — **available now, 1.0.0** (macOS 13+, Apple Silicon + Intel, notarized by Apple).
+- 🖥️ **macOS** — **available now** (macOS 13+, Apple Silicon + Intel, notarized by Apple).
   **Both modes ship**: the **virtual gamepad** — your controller or phone shows up as a real
   DualShock 4 in any game, via a notarized DriverKit driver you approve once — *and* keyboard &
   mouse. Apple approved the driver entitlements, so there is nothing left "coming soon" here.
@@ -82,7 +82,8 @@ time you pick Gamepad mode, macOS asks you to allow it — **once**:
 - The driver only loads when PadLink lives in your **Applications** folder. The installer puts it
   there; if you moved it (or updated from 0.9.0's "Install for me only"), PadLink offers to move
   itself back with one click.
-- **Keyboard & mouse mode** doesn't use the driver — it needs only the Accessibility permission.
+- **Keyboard & mouse mode** doesn't use the driver — it needs only the Accessibility permission
+  (on macOS 27.3 and later: **System & App Protection Override**).
 
 Nothing about SIP, Recovery mode, or kernel extensions is involved: this is a standard, user-space
 system extension, and macOS loads it with all security settings at their defaults.
@@ -99,7 +100,8 @@ PadLink takes your input — a physical controller, or your phone via **PadLink 
 routes it through one of two output modes:
 
 - **Keyboard & Mouse mode** — maps controller buttons/sticks to keystrokes and mouse movement.
-  Works with any game or app. On macOS it needs only the Accessibility permission — no driver.
+  Works with any game or app. On macOS it needs only the Accessibility permission
+  (on macOS 27.3 and later: **System & App Protection Override**) — no driver.
 - **Gamepad mode** — presents a standard virtual controller to the OS so games see a real
   gamepad (with full stick/trigger support and on-screen glyphs): a **DualShock 4** on macOS
   (via PadLink's own notarized DriverKit driver, approved once in System Settings) and an
@@ -186,7 +188,11 @@ it doesn't matter which phone you bring.
 _This list is for **macOS**, where PadLink reads the pad directly. On Windows, controllers are
 handled by the OS — PadLink Remote (your phone) is the input source there._
 
-**Don't see your controller?** PadLink can likely support it — open a
+**Don't see your controller?** On macOS you can set it up yourself: plug it in, open the
+**Controllers** tab, click **Set up…**, and press each button when asked. It takes about a minute and
+works in both modes. **Send this setup to PadLink** then lets us support it for everyone.
+
+If setup doesn't work for your pad, open a
 **[New Controller Support request](https://github.com/nimets-dev/PadLink-Community/issues/new?template=controller_support.yml)**
 and include the details the form asks for (we use them to add a decode profile for your pad).
 
@@ -199,6 +205,7 @@ and include the details the form asks for (we use them to add a decode profile f
   DriverKit driver, shipped in 1.0.0) + keyboard/mouse
 - 💻 Windows app — virtual Xbox 360 gamepad + keyboard/mouse, tray app, light/dark themes, one-click driver install
 - ⌨️ Keyboard & Mouse mode
+- 🧭 Set up unrecognized controllers yourself (macOS) — a one-minute guided setup
 - 🎮 Up to 4 controllers at once, each with its own mode and reusable mapping profiles
 - 📱 PadLink Remote — **on the [App Store](https://apps.apple.com/app/id6794668210) and
   [Google Play](https://play.google.com/store/apps/details?id=com.nimets.padlink.remote)** — Gamepad
